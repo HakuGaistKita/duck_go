@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://h3tiju5dc227"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_def3t"]
+size = Vector2(20, 667)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yax5h"]
+size = Vector2(1180.5, 20)
+
+[node name="Walls" type="Area2D" unique_id=1225219623]
+
+[node name="Left" type="CollisionShape2D" parent="." unique_id=1489528850]
+position = Vector2(0, 323.5)
+shape = SubResource("RectangleShape2D_def3t")
+
+[node name="Right" type="CollisionShape2D" parent="." unique_id=1670497443]
+position = Vector2(1155, 329)
+shape = SubResource("RectangleShape2D_def3t")
+
+[node name="Top" type="CollisionShape2D" parent="." unique_id=1511200639]
+position = Vector2(575.5, 0)
+shape = SubResource("RectangleShape2D_yax5h")
+
+[node name="Bottom" type="CollisionShape2D" parent="." unique_id=1664629313]
+position = Vector2(588.25, 648)
+shape = SubResource("RectangleShape2D_yax5h")

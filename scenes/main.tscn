@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bw7fkqeu2wxyr"]
+
+[ext_resource type="Script" uid="uid://btma4sdf3676p" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cek3yrreywi51" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dpnsrjaol07nb" path="res://scripts/hud.gd" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dtwkljxq5kecy" path="res://scenes/coin.tscn" id="3_sugp2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0wfyh"]
+font_size = 23
+
+[node name="Main" type="Node" unique_id=904485284 node_paths=PackedStringArray("hud_ref")]
+script = ExtResource("1_jyhfs")
+hud_ref = NodePath("HUD")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1578291906]
+offset_right = 800.0
+offset_bottom = 646.0
+color = Color(0.37050903, 0.32909065, 0.23971407, 0.3647059)
+
+[node name="Player" parent="." unique_id=298172315 node_paths=PackedStringArray("hud_ref") instance=ExtResource("1_o5qli")]
+position = Vector2(524, 285)
+hud_ref = NodePath("../HUD")
+
+[node name="Coin_Timer" type="Timer" parent="." unique_id=1826010423]
+wait_time = 4.0
+autostart = true
+
+[node name="HUD" type="Node" parent="." unique_id=894236342]
+script = ExtResource("3_jyhfs")
+
+[node name="Score_Label" type="Label" parent="HUD" unique_id=1188873649]
+offset_left = 9.0
+offset_right = 77.0
+offset_bottom = 32.0
+text = "Score:"
+label_settings = SubResource("LabelSettings_0wfyh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="HUD" unique_id=286548492]
+offset_left = 71.0
+offset_top = 1.0
+offset_right = 111.0
+offset_bottom = 33.0
+text = "0"
+label_settings = SubResource("LabelSettings_0wfyh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="HUD" unique_id=1354312688]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -118.0
+offset_top = -117.0
+offset_right = 118.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 31
+text = "Start"
+
+[node name="Game_Name" type="Label" parent="HUD" unique_id=833085722]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -155.0
+offset_top = 32.0
+offset_right = 155.0
+offset_bottom = 77.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "COLLECT THE COINS"
+
+[node name="Coin" parent="HUD/Game_Name" unique_id=784331522 instance=ExtResource("3_sugp2")]
+position = Vector2(331, 27)
+
+[node name="Hire_Score" type="Label" parent="HUD" unique_id=1996146991]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -111.0
+offset_top = 88.0
+offset_right = 111.0
+offset_bottom = 133.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "High Score:  0"
+
+[connection signal="timeout" from="Coin_Timer" to="." method="_on_coin_timer_timeout"]
+[connection signal="pressed" from="HUD/Button" to="HUD" method="_on_button_pressed"]
